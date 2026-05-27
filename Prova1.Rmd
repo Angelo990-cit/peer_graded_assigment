@@ -1,0 +1,42 @@
+---
+title: "Final presentation Developing Data Products"
+author: "Angelo Della Ragione"
+date: "`r Sys.Date()`"
+output: html_document
+runtime: shiny_prerendered
+---
+
+## Central Limit Theorem
+
+In probability theory, the central limit theorem (CLT) states that, under appropriate conditions, the distribution of a normalized version of the sample mean converges to a standard normal distribution.
+
+## What the next application is going to do!
+
+The application will generate, based on the provided input, n random numbers from a continuous uniform distribution, with a minimum value of 0 and a maximum value of 1. This process will be repeated 1,000 times, and for each run, the mean will be calculated. The various means obtained will be represented in the form of a histogram. It is possible to verify that, as n increases, the resulting distribution will converge to 0.5, which is the expected value of the continuous uniform distribution.
+
+## Practical application
+
+```{r, echo=FALSE}
+
+  titlePanel("Central limit theorem")
+  sidebarLayout(
+    sidebarPanel(
+      numericInput("m", "Set the number of samples:", 2, min = 1, max = 100)
+    ),
+    mainPanel(
+      plotOutput("hist")
+    )
+  )
+```
+
+```{r, context="server"}
+    output$hist <- renderPlot({
+      means <- replicate(1e4, mean(runif(input$m)))
+      hist(means, breaks = 20)
+    }, res = 96)
+```
+
+## Thank you
+
+
+
